@@ -1,0 +1,7 @@
+{
+  "traffic": [
+    {"edge": "AB", "multiplier": 1.6},
+    {"edge": "BC", "multiplier": 1.4}
+  ],
+  "close": ["AD"]
+}

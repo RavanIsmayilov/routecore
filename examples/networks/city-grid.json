@@ -1,0 +1,18 @@
+{
+  "nodes": [
+    {"id": "A", "name": "North Gate", "lat": 40.1000, "lon": 49.8000},
+    {"id": "B", "name": "Museum", "lat": 40.1000, "lon": 49.8100},
+    {"id": "C", "name": "Market", "lat": 40.0950, "lon": 49.8100},
+    {"id": "D", "name": "Harbor", "lat": 40.0900, "lon": 49.8050},
+    {"id": "E", "name": "Hill", "lat": 40.1050, "lon": 49.8150},
+    {"id": "Z", "name": "Disconnected Park", "lat": 40.1200, "lon": 49.8400}
+  ],
+  "edges": [
+    {"id": "AB", "source": "A", "destination": "B", "distance": 852, "free_flow_time": 70, "road_type": "arterial", "modes": ["CAR", "BICYCLE"], "toll": false, "bidirectional": true, "enabled": true, "traffic_multiplier": 1.0},
+    {"id": "BC", "source": "B", "destination": "C", "distance": 556, "free_flow_time": 80, "road_type": "street", "modes": ["CAR", "BICYCLE", "WALK"], "toll": false, "bidirectional": true, "enabled": true, "traffic_multiplier": 1.0},
+    {"id": "CD", "source": "C", "destination": "D", "distance": 700, "free_flow_time": 110, "road_type": "street", "modes": ["CAR", "BICYCLE", "WALK"], "toll": false, "bidirectional": true, "enabled": true, "traffic_multiplier": 1.0},
+    {"id": "AD", "source": "A", "destination": "D", "distance": 1200, "free_flow_time": 140, "road_type": "tollway", "modes": ["CAR"], "toll": true, "bidirectional": false, "enabled": true, "traffic_multiplier": 1.0},
+    {"id": "BE", "source": "B", "destination": "E", "distance": 700, "free_flow_time": 210, "road_type": "greenway", "modes": ["BICYCLE", "WALK"], "toll": false, "bidirectional": true, "enabled": true, "traffic_multiplier": 1.0},
+    {"id": "EC", "source": "E", "destination": "C", "distance": 900, "free_flow_time": 270, "road_type": "greenway", "modes": ["BICYCLE", "WALK"], "toll": false, "bidirectional": true, "enabled": true, "traffic_multiplier": 1.0}
+  ]
+}
