@@ -52,3 +52,6 @@ Thumbs.db
 route.geojson
 *.geojson
 exports/
+
+node_modules/
+dist/

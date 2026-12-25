@@ -78,6 +78,7 @@ SearchResult single_source(const Graph& graph, const Scenario& scenario, NodeInd
             result.reason = "Explored-node limit reached";
             return result;
         }
+        if (options.record_visited) result.visited.push_back(current.node);
         if (current.node == destination) {
             result.found = true;
             result.path = reconstruct(source, destination, previous_node, previous_edge, best[destination]);
@@ -103,14 +104,6 @@ SearchResult single_source(const Graph& graph, const Scenario& scenario, NodeInd
     return result;
 }
 
-bool requires_bidirectional_fallback(const Graph& graph, const RoutingOptions& options, const BlockSet& blocked) {
-    if (!blocked.edges.empty() || !blocked.nodes.empty() || options.avoid_tolls || !options.avoided_road_types.empty()) return true;
-    for (const auto& edge : graph.edges()) {
-        if (!edge.bidirectional || !allows(edge, options.mode)) return true;
-    }
-    return false;
-}
-
 }
 
 SearchResult dijkstra_search(const Graph& graph, const Scenario& scenario, NodeIndex source, NodeIndex destination, const RoutingOptions& options, const BlockSet& blocked) {
@@ -125,9 +118,9 @@ SearchResult astar_search(const Graph& graph, const Scenario& scenario, NodeInde
 }
 
 SearchResult bidirectional_search(const Graph& graph, const Scenario& scenario, NodeIndex source, NodeIndex destination, const RoutingOptions& options, const BlockSet& blocked) {
-    if (requires_bidirectional_fallback(graph, options, blocked)) {
+    if (!blocked.edges.empty() || !blocked.nodes.empty()) {
         auto fallback = dijkstra_search(graph, scenario, source, destination, options, blocked);
-        fallback.warnings.push_back("Bidirectional search fell back to Dijkstra because reverse traversal could differ under current filters");
+        fallback.warnings.push_back("Bidirectional search fell back to Dijkstra because some junctions or roads are blocked");
         return fallback;
     }
     SearchResult result;
@@ -159,6 +152,7 @@ SearchResult bidirectional_search(const Graph& graph, const Scenario& scenario, 
             result.reason = "Explored-node limit reached";
             return result;
         }
+        if (options.record_visited) result.visited.push_back(current.node);
         const auto arcs = expand_forward ? graph.outgoing(current.node) : graph.incoming(current.node);
         for (const auto arc : arcs) {
             const auto& edge = graph.edges()[arc.edge];

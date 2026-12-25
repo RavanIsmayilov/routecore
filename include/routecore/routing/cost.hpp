@@ -20,6 +20,8 @@ struct EdgeCost {
     std::vector<std::string> factors;
 };
 
+[[nodiscard]] double free_flow_seconds(const Edge& edge, Mode mode) noexcept;
+[[nodiscard]] double estimated_seconds(const Edge& edge, const EdgeState& state, Mode mode);
 [[nodiscard]] bool edge_allowed(const Edge& edge, const EdgeState& state, const RoutingOptions& options);
 [[nodiscard]] EdgeCost edge_cost(const Edge& edge, const EdgeState& state, const RoutingOptions& options);
 [[nodiscard]] double path_overlap_distance(const Graph& graph, const Path& left, const Path& right);

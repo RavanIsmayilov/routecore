@@ -106,12 +106,7 @@ void collect(bool condition, std::vector<std::string>& errors, const std::string
 
 }
 
-NetworkData load_json_network(const std::string& path, const Limits& limits) {
-    check_file(path, limits);
-    std::ifstream input(path);
-    if (!input) throw Error(ExitCode::arguments, "Cannot open graph file: " + path);
-    nlohmann::json document;
-    input >> document;
+NetworkData parse_json_network(const nlohmann::json& document, const Limits& limits) {
     NetworkData data;
     if (!document.contains("nodes") || !document.contains("edges")) throw Error(ExitCode::import, "JSON graph must contain nodes and edges arrays");
     for (const auto& item : document.at("nodes")) {
@@ -148,6 +143,15 @@ NetworkData load_json_network(const std::string& path, const Limits& limits) {
     }
     validate_network(data, limits);
     return data;
+}
+
+NetworkData load_json_network(const std::string& path, const Limits& limits) {
+    check_file(path, limits);
+    std::ifstream input(path);
+    if (!input) throw Error(ExitCode::arguments, "Cannot open graph file: " + path);
+    nlohmann::json document;
+    input >> document;
+    return parse_json_network(document, limits);
 }
 
 NetworkData load_csv_network(const std::string& nodes_path, const std::string& edges_path, const Limits& limits) {

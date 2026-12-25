@@ -56,6 +56,7 @@ struct RoutingOptions {
     Preference preference = Preference::shortest_distance;
     Algorithm algorithm = Algorithm::dijkstra;
     bool avoid_tolls = false;
+    bool record_visited = false;
     std::set<std::string> avoided_road_types;
     std::size_t maximum_explored_nodes = 2'000'000;
     std::size_t maximum_spur_explored_nodes = 100'000;

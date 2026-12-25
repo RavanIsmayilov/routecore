@@ -22,6 +22,7 @@ struct RouteResult {
     Preference preference = Preference::shortest_distance;
     std::string algorithm;
     std::size_t explored_nodes = 0;
+    std::vector<NodeIndex> visited;
     std::vector<Coordinates> geometry;
     std::vector<std::string> warnings;
     std::string no_route_reason;

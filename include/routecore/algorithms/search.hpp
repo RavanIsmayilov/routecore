@@ -22,6 +22,7 @@ struct SearchResult {
     bool found = false;
     Path path;
     std::size_t explored_nodes = 0;
+    std::vector<NodeIndex> visited;
     std::vector<std::string> warnings;
     std::string reason;
 };

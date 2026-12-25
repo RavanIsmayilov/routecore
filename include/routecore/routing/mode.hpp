@@ -24,6 +24,15 @@ enum class Mode : std::uint8_t {
     return "car";
 }
 
+[[nodiscard]] constexpr double cruising_speed_mps(Mode mode) noexcept {
+    switch (mode) {
+        case Mode::bicycle: return 4.4;
+        case Mode::walk: return 1.35;
+        case Mode::car: break;
+    }
+    return 0.0;
+}
+
 [[nodiscard]] inline Mode parse_mode(std::string_view text) {
     const auto value = lowercase(text);
     for (const auto mode : {Mode::car, Mode::bicycle, Mode::walk}) {
