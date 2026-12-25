@@ -26,7 +26,7 @@ Makefile
 *.out
 *.app/
 *.dSYM/
-routecore
+/routecore
 
 .cache/
 .clangd/
@@ -52,3 +52,6 @@ Thumbs.db
 route.geojson
 *.geojson
 exports/
+
+node_modules/
+dist/

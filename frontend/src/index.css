@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #000000;
+  --color-ink-soft: #43423f;
+  --color-ink-muted: #5b5954;
+  --color-line: #e0e0de;
+  --color-line-strong: #64635e;
+  --color-paper: #f9f8f5;
+  --color-land: #f4f1ea;
+  --color-brand: #fc5200;
+  --color-brand-deep: #d14300;
+  --color-brand-press: #ad3700;
+  --color-toll-free: #0060d0;
+  --color-short: #7a5a3a;
+  --radius-card: 4px;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-[15px]/[1.35] text-ink tabular-nums antialiased;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-toll-free);
+    outline-offset: 2px;
+  }
+}
+
+.maplibregl-map {
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

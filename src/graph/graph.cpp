@@ -79,7 +79,8 @@ double Graph::maximum_free_flow_speed(Mode mode) const noexcept {
     for (const auto& edge : edges_) {
         if (edge.enabled && allows(edge, mode) && edge.free_flow_time > 0.0) speed = std::max(speed, edge.distance / edge.free_flow_time);
     }
-    return speed;
+    const double cruising_speed = cruising_speed_mps(mode);
+    return cruising_speed > 0.0 ? std::min(speed, cruising_speed) : speed;
 }
 
 }
